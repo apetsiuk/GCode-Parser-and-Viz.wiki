@@ -1,1 +1,163 @@
-Setup Blender Environment
+This section contains methods to set up a Blender scene using Python scripts.
+
+## Light sources
+
+## Camera settings
+
+## Material settings
+
+[Information about ShaderNode identifiers in Python](https://docs.blender.org/api/current/bpy.types.ShaderNode.html)
+
+```
+import bpy 
+
+# create new material
+gcode_mat = bpy.data.materials.new(name = "GCode Material")
+gcode_mat.use_nodes = True
+nodes = gcode_mat.node_tree.nodes
+
+material_output = nodes.get("Material Output")
+material_output.location = (500,200)
+
+# https://docs.blender.org/api/current/bpy.types.ShaderNode.html
+color_RGB_1 = gcode_mat.node_tree.nodes.new('ShaderNodeRGB')
+color_RGB_1.location = (-1800,700)
+color_RGB_1.outputs[0].default_value = (1,0.105,0.034,1)
+
+color_RGB_2 = gcode_mat.node_tree.nodes.new('ShaderNodeRGB')
+color_RGB_2.location = (-1800,500)
+color_RGB_2.outputs[0].default_value = (1,0.626,0.0767,1)
+
+principled_node = gcode_mat.node_tree.nodes.new('ShaderNodeBsdfPrincipled')
+principled_node.location = (-850,250)
+texture_coords = gcode_mat.node_tree.nodes.new('ShaderNodeTexCoord')
+texture_coords.location = (-2050,200)
+texture_voronoi = gcode_mat.node_tree.nodes.new('ShaderNodeTexVoronoi')
+texture_voronoi.location = (-1850,-50)
+texture_noise = gcode_mat.node_tree.nodes.new('ShaderNodeTexNoise')
+texture_noise.location = (-1850,200)
+mix_rgb_1 = gcode_mat.node_tree.nodes.new('ShaderNodeMixRGB')
+mix_rgb_1.location = (-1650,100)
+color_ramp_1 = gcode_mat.node_tree.nodes.new('ShaderNodeValToRGB')
+color_ramp_1.location = (-1450,250)
+color_ramp_2 = gcode_mat.node_tree.nodes.new('ShaderNodeValToRGB')
+color_ramp_2.location = (-1450,-50)
+mix_rgb_2 = gcode_mat.node_tree.nodes.new('ShaderNodeMixRGB')
+mix_rgb_2.location = (-1100,250)
+add_node = gcode_mat.node_tree.nodes.new('ShaderNodeMath')
+add_node.location = (-1100,50)
+bump_node = gcode_mat.node_tree.nodes.new('ShaderNodeBump')
+bump_node.location = (-1100,-200)
+glossy_bsdf = gcode_mat.node_tree.nodes.new('ShaderNodeBsdfGlossy')
+glossy_bsdf.location = (-550,0)
+diffuse_bsdf = gcode_mat.node_tree.nodes.new('ShaderNodeBsdfDiffuse')
+diffuse_bsdf.location = (-550,-200)
+
+mixer_node_1 = gcode_mat.node_tree.nodes.new('ShaderNodeMixShader')
+mixer_node_1.location = (-300,-50)
+mixer_node_1.inputs[0].default_value = 0.23
+
+transparent_bsdf = gcode_mat.node_tree.nodes.new('ShaderNodeBsdfTransparent')
+transparent_bsdf.location = (-100,20)
+
+#translucent_node = shell_mat.node_tree.nodes.new('ShaderNodeBsdfTranslucent')
+#translucent_node.location = (50,0)
+#translucent_node.inputs[0].default_value = (0.799,0.143,0.080,1.0)
+mixer_node_2 = gcode_mat.node_tree.nodes.new('ShaderNodeMixShader')
+mixer_node_2.location = (100,-70)
+#mixer_node_2.inputs[0].default_value = 0.23
+mixer_node_3 = gcode_mat.node_tree.nodes.new('ShaderNodeMixShader')
+mixer_node_3.location = (300,100)
+#shell_mat.node_tree.links.new(translucent_node.outputs[0],mixer_node_2.inputs[2])
+gcode_mat.node_tree.links.new(principled_node.outputs[0],mixer_node_3.inputs[1])
+gcode_mat.node_tree.links.new(mixer_node_3.outputs[0],material_output.inputs[0])
+
+gcode_mat.node_tree.links.new(texture_coords.outputs[0],texture_noise.inputs[0])
+gcode_mat.node_tree.links.new(texture_noise.outputs[1],mix_rgb_1.inputs[1])
+gcode_mat.node_tree.links.new(texture_voronoi.outputs[1],mix_rgb_1.inputs[2])
+gcode_mat.node_tree.links.new(mix_rgb_1.outputs[0],color_ramp_1.inputs[0])
+gcode_mat.node_tree.links.new(mix_rgb_1.outputs[0],color_ramp_2.inputs[0])
+gcode_mat.node_tree.links.new(color_ramp_1.outputs[0],mix_rgb_2.inputs[0])
+
+gcode_mat.node_tree.links.new(color_RGB_1.outputs[0],mix_rgb_2.inputs[2])
+gcode_mat.node_tree.links.new(color_RGB_1.outputs[0],diffuse_bsdf.inputs[0])
+gcode_mat.node_tree.links.new(color_RGB_1.outputs[0],transparent_bsdf.inputs[0])
+
+gcode_mat.node_tree.links.new(color_RGB_2.outputs[0],mix_rgb_2.inputs[1])
+gcode_mat.node_tree.links.new(color_RGB_2.outputs[0],principled_node.inputs[3])
+gcode_mat.node_tree.links.new(color_RGB_2.outputs[0],glossy_bsdf.inputs[0])
+
+gcode_mat.node_tree.links.new(color_ramp_1.outputs[0],add_node.inputs[0])
+gcode_mat.node_tree.links.new(add_node.outputs[0],principled_node.inputs[7])
+gcode_mat.node_tree.links.new(color_ramp_2.outputs[0],bump_node.inputs[2])
+gcode_mat.node_tree.links.new(bump_node.outputs[0],principled_node.inputs[22])
+gcode_mat.node_tree.links.new(mix_rgb_2.outputs[0],principled_node.inputs[0])
+gcode_mat.node_tree.links.new(glossy_bsdf.outputs[0],mixer_node_1.inputs[1])
+gcode_mat.node_tree.links.new(diffuse_bsdf.outputs[0],mixer_node_1.inputs[2])
+gcode_mat.node_tree.links.new(mixer_node_1.outputs[0],mixer_node_2.inputs[2])
+
+gcode_mat.node_tree.links.new(transparent_bsdf.outputs[0],mixer_node_2.inputs[1])
+gcode_mat.node_tree.links.new(mixer_node_2.outputs[0],mixer_node_3.inputs[2])
+
+# https://blender.stackexchange.com/questions/189712/how-to-add-a-new-stop-to-the-color-ramp
+#bpy.data.materials["Shell Material.001"].node_tree.nodes["Glossy BSDF.001"].distribution = 'BECKMANN'
+
+texture_noise.inputs[2].default_value = 20
+texture_noise.inputs[3].default_value = 8
+texture_noise.inputs[4].default_value = 0.5
+texture_noise.inputs[5].default_value = 2
+
+texture_voronoi.inputs[2].default_value = 50
+
+mix_rgb_1.inputs[0].default_value = 0.75
+
+color_ramp_1.color_ramp.elements[0].position = (0.0)
+color_ramp_1.color_ramp.elements[1].position = (1.0)
+
+mix_rgb_2.inputs['Color1'].default_value = (0.568,1,1,1)
+mix_rgb_2.inputs['Color2'].default_value = (1,1,1,1)
+
+add_node.inputs[1].default_value = 0.3
+
+bump_node.invert = True
+bump_node.inputs[0].default_value = 0.75
+bump_node.inputs[1].default_value = 20.0
+
+glossy_bsdf.distribution = 'BECKMANN'
+glossy_bsdf.inputs['Color'].default_value = (1,1,1,1)
+glossy_bsdf.inputs[1].default_value = 0.8
+
+diffuse_bsdf.inputs['Color'].default_value = (1,1,1,1)
+diffuse_bsdf.inputs[1].default_value = 0.7
+mixer_node_1.inputs[0].default_value = 0.5
+mixer_node_2.inputs[0].default_value = 0.5
+mixer_node_3.inputs[0].default_value = 0.7
+
+principled_node.distribution = 'GGX'
+principled_node.subsurface_method = 'BURLEY'
+
+#principled_node.inputs[0].default_value = (0.799,0.074,0.051,1.0) # color
+principled_node.inputs[1].default_value = 0.255 # subsurface
+#principled_node.inputs[3].default_value = (1,1,1,1.0) # subsurface color
+
+principled_node.inputs[6].default_value = 0.0 #4 - Metallic
+#principled_node.inputs[7].default_value = 0.830 #5-Specular
+principled_node.inputs[8].default_value = 0.0 #6-Specular tint
+principled_node.inputs[9].default_value = 0.0 #7-Roughness
+principled_node.inputs[10].default_value = 0.0 #8-Anisotropic
+#principled_node.inputs[9].default_value = 0.0 #9-Anisotropic rotation
+#principled_node.inputs[10].default_value = 0.0 #10-Sheen
+principled_node.inputs[13].default_value = 0.5 #11-Sheen tint
+principled_node.inputs[14].default_value = 0.0 #12-Clearcoat
+principled_node.inputs[15].default_value = 0.0 #13-Clearcoat roughness
+principled_node.inputs[16].default_value = 1.45 #14-IOR
+principled_node.inputs[17].default_value = 1 #15-Transmission
+#principled_node.inputs[16].default_value = 0.0 #16-Transmission roughness
+principled_node.inputs[19].default_value = (0.2,0.2,0.2,1.0) #17-Emission
+principled_node.inputs[20].default_value = 0.1 #18-Emission Strength
+principled_node.inputs[21].default_value = 1 #19-Alpha
+```
+
+Running the script above will create a new material shader with the "GCode Material" name.
+
+![image](https://github.com/apetsiuk/GCode-Parser-and-Viz/assets/35607411/26843d5a-9486-4ba5-9a2c-0322ab0e2817)
