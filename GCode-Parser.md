@@ -1,5 +1,5 @@
 PrusaSlicer contains the following types of g-code segments:
-
+```
 - ;TYPE:Perimeter
 - ;TYPE:External perimeter
 - ;TYPE:Overhang perimeter
@@ -18,3 +18,5 @@ PrusaSlicer contains the following types of g-code segments:
 
 - ;TYPE:Wipe tower
 - ;TYPE:Custom
+```
+...
