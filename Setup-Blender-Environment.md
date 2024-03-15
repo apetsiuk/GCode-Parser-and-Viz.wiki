@@ -241,3 +241,10 @@ principled_node.inputs[21].default_value = 1 #19-Alpha
 Running the script above will create a new material shader with the "GCode Material" name.
 
 ![image](https://github.com/apetsiuk/GCode-Parser-and-Viz/assets/35607411/26843d5a-9486-4ba5-9a2c-0322ab0e2817)
+
+
+## HDRI Maps
+https://hdrmaps.com/freebies/
+How to set an HDRI Map:
+![image](https://github.com/apetsiuk/GCode-Parser-and-Viz/assets/35607411/23189d49-f596-4b6d-9f10-ba3eb5891924)
+
