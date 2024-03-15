@@ -244,7 +244,10 @@ Running the script above will create a new material shader with the "GCode Mater
 
 
 ## HDRI Maps
+
 https://hdrmaps.com/freebies/
+
 How to set an HDRI Map:
+
 ![image](https://github.com/apetsiuk/GCode-Parser-and-Viz/assets/35607411/23189d49-f596-4b6d-9f10-ba3eb5891924)
 
