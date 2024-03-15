@@ -54,6 +54,35 @@ so.rotation_euler[2] = random.randint(0, 200)/100 # radians (?)
 ```
 
 ## Camera settings
+Since one camera object is created by default, we only modify its settings, orientation, and location.
+```
+# origin - where you place the gcode mesh
+origin_x = 120
+origin_y = 110
+origin_z = 0
+
+# Make camera look at the g-code object
+s_cam = bpy.data.collections['Collection'].objects['Camera']
+s_cam.select_set(True)
+bpy.context.view_layer.objects.active = s_cam
+so = bpy.context.active_object
+            
+# set camera angles to zero
+so.rotation_euler[0] = 0
+so.rotation_euler[1] = 0
+so.rotation_euler[2] = 0
+    
+so.location[0] = random.randint(10, 230)+0.1
+so.location[1] = random.randint(10, 230)+0.1
+so.location[2] = i+10+random.randint(10, 30)+0.1
+    
+angle_x_rad = math.atan((so.location[1]-origin_y)/(so.location[2]-origin_z))
+angle_y_rad = math.atan((so.location[0]-origin_x)/(so.location[2]-origin_z))
+so.rotation_euler[0] = (so.rotation_euler[0]-angle_x_rad)
+so.rotation_euler[1] = (so.rotation_euler[1]+angle_y_rad)
+#print(math.degrees(angle_x_rad))
+print('Camera moved to ({},{},{}) m(?).'.format(so.location[0],so.location[1],so.location[2]))
+```
 
 ## Material settings
 
