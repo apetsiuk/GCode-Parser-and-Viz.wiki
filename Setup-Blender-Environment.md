@@ -1,6 +1,57 @@
-This section contains methods to set up a Blender scene using Python scripts.
+This section contains methods to set up a Blender scene using Python scripts. Considering continuous Blender evolution, please refer to [Blender Python API](https://docs.blender.org/api/). Provided scripts have been developed for Blender 3.4.
 
 ## Light sources
+Automatically generate light sources.
+```
+import bpy
+
+# create light datablock, set attributes
+light_data_1 = bpy.data.lights.new(name="scene_light_1", type='POINT')
+light_data_1.energy = 50
+# create new object with our light datablock
+light_object_1 = bpy.data.objects.new(name="scene_light_1", object_data=light_data_1)
+# link light object
+bpy.context.collection.objects.link(light_object_1)
+# make it active 
+bpy.context.view_layer.objects.active = light_object_1
+#change location
+light_object_1.location = (25, 15, 5)
+
+
+# create light datablock, set attributes
+light_data_2 = bpy.data.lights.new(name="scene_light_2", type='SUN')
+light_data_2.energy = 5
+# create new object with our light datablock
+light_object_2 = bpy.data.objects.new(name="scene_light_2", object_data=light_data_2)
+# link light object
+bpy.context.collection.objects.link(light_object_2)
+# make it active 
+bpy.context.view_layer.objects.active = light_object_2
+#change location
+light_object_2.location = (15, 25, 5)
+light_object_2.rotation_euler = (0.2, 0.1, 0.1) # orientation angles in radians
+
+
+# LIGHT MANIPULATION
+s_light_1 = bpy.data.collections['Collection'].objects['Light_point']
+s_light_1.select_set(True)
+bpy.context.view_layer.objects.active = s_light_1
+so = bpy.context.active_object
+# set light coordinates
+so.location[0] = random.randint(50, 230)+0.1
+so.location[1] = random.randint(1, 190)+0.1
+so.location[2] = random.randint(50, 180)+0.1
+            
+s_light_2 = bpy.data.collections['Collection'].objects['Light_area']
+s_light_2.select_set(True)
+bpy.context.view_layer.objects.active = s_light_2
+so = bpy.context.active_object
+# set light coordinates
+so.location[0] = random.randint(50, 230)+0.1
+so.location[1] = random.randint(1, 190)+0.1
+so.location[2] = random.randint(50, 180)+0.1
+so.rotation_euler[2] = random.randint(0, 200)/100 # radians (?)
+```
 
 ## Camera settings
 
