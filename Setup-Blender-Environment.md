@@ -52,6 +52,15 @@ so.location[1] = random.randint(1, 190)+0.1
 so.location[2] = random.randint(50, 180)+0.1
 so.rotation_euler[2] = random.randint(0, 200)/100 # radians (?)
 ```
+Choose which types of lighting you need:
+
+- [The Power of LIGHTING in Blender!](https://www.youtube.com/watch?v=ElMM3u2MO5k)
+- [The Ultimate Guide to Portrait Lighting in Blender](https://www.youtube.com/watch?v=kKXTU1EImF4)
+- [Master Bright Lighting in Blender!](https://www.youtube.com/watch?v=KgqyWeF09wE)
+- [How to Make Studio Lighting in Blender](https://www.youtube.com/watch?v=5UCc3Z_-ibs&t=443s)
+- [3 Point Lighting Setup](https://www.youtube.com/watch?v=aukE3PVVlDU)
+- [Three Point Lighting Tutorial](https://www.youtube.com/watch?v=4Uy2SzB-Kuk)
+
 
 ## Camera settings
 Since one camera object is created by default, we only modify its settings, orientation, and location.
@@ -250,4 +259,8 @@ https://hdrmaps.com/freebies/
 How to set an HDRI Map:
 
 ![image](https://github.com/apetsiuk/GCode-Parser-and-Viz/assets/35607411/23189d49-f596-4b6d-9f10-ba3eb5891924)
+
+---
+
+## 
 
