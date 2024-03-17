@@ -264,6 +264,10 @@ How to set an HDRI Map:
 
 ## Compositing
 
-ttt..
+
+![image](https://github.com/apetsiuk/GCode-Parser-and-Viz/assets/35607411/fe81c36b-3c5a-433d-872d-c7a8af5a5f12)
+
+![image](https://github.com/apetsiuk/GCode-Parser-and-Viz/assets/35607411/90acbc30-f5bf-471c-b782-579f4ed793b3)
+
 
 
